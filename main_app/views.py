@@ -9,6 +9,9 @@ def homepage(request) -> HttpResponse:
         'students': ['Ahmed','Yusef','Ali']}
         )
 
+def about(request):
+    return render(request,'about-me.html')
+
 # Exercise 1:
 # 1. Make an about function in the views that should render the about-me.html file
 # 2. in the urls.py have it so if the user visits /about the function from step 1 will run
