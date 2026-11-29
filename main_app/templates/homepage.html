@@ -12,5 +12,9 @@
     {% else %}
         <p>Please login</p>
     {% endif %}
+
+    {% for one_student in students %}
+        <p>Name: {{one_student}}</p>
+    {% endfor %}
 </body>
 </html>
