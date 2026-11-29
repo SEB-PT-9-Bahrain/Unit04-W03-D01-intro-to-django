@@ -6,5 +6,6 @@
 
     {% for one_author in authors %}
         <p>Name: {{one_author.first_name}} {{one_author.last_name}}</p>
+        <a href="/authors/{{one_author.id}}">See Details</a>
     {% endfor %}
 {% endblock content %}
