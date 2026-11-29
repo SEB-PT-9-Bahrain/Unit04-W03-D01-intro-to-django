@@ -7,5 +7,10 @@
 </head>
 <body>
     <h1>HOMEPAGE</h1>
+    {% if is_logged_in %}
+        <p>Welcome {{my_name}}</p>
+    {% else %}
+        <p>Please login</p>
+    {% endif %}
 </body>
 </html>
