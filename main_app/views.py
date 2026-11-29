@@ -1,5 +1,6 @@
 from django.http import HttpResponse
 from django.shortcuts import render
+from .models import Author
 
 # First parameter of function views is always request
 def homepage(request) -> HttpResponse:
@@ -13,8 +14,9 @@ def about(request):
     return render(request,'about-me.html')
 
 
-def all_authors(request):
-    return render(request,'all_authors.html')
+def all_authors(request): 
+    authors = Author.objects.all()
+    return render(request,'all_authors.html',{'authors':authors})
 
 # Full CRUD
 
