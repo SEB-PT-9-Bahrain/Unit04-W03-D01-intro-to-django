@@ -13,6 +13,9 @@ def about(request):
     return render(request,'about-me.html')
 
 
+def all_authors(request):
+    return render(request,'all_authors.html')
+
 # Full CRUD
 
 # Exercise 1:
