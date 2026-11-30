@@ -1,6 +1,7 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 from .models import Author
+from .forms import AuthorForm
 
 # First parameter of function views is always request
 def homepage(request) -> HttpResponse:
@@ -33,4 +34,5 @@ def author_details(request, id):
 
 
 def create_author(request):
-    return render(request, 'create_author.html')
+    form = AuthorForm()
+    return render(request, 'create_author.html', {'form':form})
