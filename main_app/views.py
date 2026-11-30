@@ -18,6 +18,12 @@ def all_authors(request):
     authors = Author.objects.all()
     return render(request,'all_authors.html',{'authors':authors})
 
+# view function ---> urls ----> template
+
+def author_details(request, id):
+    author = Author.objects.get(id=id) # gets the author from db that matches the id
+    return render(request, 'author_details.html',{'author':author})
+
 # Full CRUD
 
 # Exercise 1:
