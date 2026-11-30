@@ -59,4 +59,4 @@ def update_author(request, id):
 def delete_author(request, id):
     author = Author.objects.get(id=id) # gets the author from db based on id
     author.delete() # deletes the author with the given id
-    redirect('/authors') # redirects the user to /authors
+    return redirect('/authors') # redirects the user to /authors
