@@ -1,5 +1,5 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import Author
 from .forms import AuthorForm
 
@@ -34,5 +34,23 @@ def author_details(request, id):
 
 
 def create_author(request):
+    if request.method == 'POST':
+        form = AuthorForm(request.POST) # creates a form and adds the body of the request to the form
+
+        if form.is_valid(): # validates that the form matches the model validation
+            author = form.save() # save the instance of author in db that is in the form
+            return redirect('/authors')
     form = AuthorForm()
-    return render(request, 'create_author.html', {'form':form})
+    return render(request, 'author_form.html', {'form':form})
+
+
+def update_author(request, id):
+    author = Author.objects.get(id = id)
+    if request.method == 'POST':
+        form = AuthorForm(request.POST, instance=author) # creates a form and adds the body of the request to the form
+
+        if form.is_valid(): # validates that the form matches the model validation
+            author = form.save() # save the instance of author in db that is in the form
+            return redirect('/authors')
+    form = AuthorForm(instance=author)
+    return render(request, 'author_form.html', {'form':form})
