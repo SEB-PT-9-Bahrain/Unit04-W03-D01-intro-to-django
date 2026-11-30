@@ -7,6 +7,7 @@ urlpatterns = [
     path('about/', views.about),
     path('authors/', views.all_authors),
     path('authors/<int:id>/', views.author_details),
+    path('authors/create/', views.create_author),
 ]
 
 

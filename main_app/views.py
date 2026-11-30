@@ -27,6 +27,10 @@ def author_details(request, id):
 # Full CRUD
 
 # Exercise 1:
-# 1. Make an about function in the views that should render the about-me.html file
-# 2. in the urls.py have it so if the user visits /about the function from step 1 will run
-# 3. Create the about-me.html file in the templates and add a h1 in it with some text
+# 1. Make an view function for create_author() which should render creat_author.html
+# 2. add the view function in your urls as authors/create/
+# 3. Create the creat_author.html in your templates and add h1 that says "Create Author"
+
+
+def create_author(request):
+    return render(request, 'create_author.html')
