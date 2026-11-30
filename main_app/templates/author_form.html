@@ -2,11 +2,19 @@
 
 
 {% block content %}
+    {% if form.instance.id %}
+    <h1>Edit Author</h1>
+    {% else %}
     <h1>Create Author</h1>
+    {% endif %}
 
     <form method='post'>
         {% csrf_token %}
         {{form.as_p}}
+        {% if form.instance.id %}
+        <button>Edit Author</button>
+        {% else %}
         <button>Create Author</button>
+        {% endif %} 
     </form>
 {% endblock content %}

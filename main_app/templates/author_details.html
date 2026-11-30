@@ -9,4 +9,8 @@
     {% if author.is_best_seller %}
         <p>Author is best seller</p>
     {% endif %}
+
+    <form action='/authors/{{author.id}}/delete'>
+        <button>Delete Author</button>
+    </form>
 {% endblock content %}
