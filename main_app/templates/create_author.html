@@ -5,6 +5,7 @@
     <h1>Create Author</h1>
 
     <form method='post'>
+        {% csrf_token %}
         {{form.as_p}}
         <button>Create Author</button>
     </form>
