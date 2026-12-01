@@ -19,6 +19,7 @@ urlpatterns = [
 # Class Based Views
     path('authors/create/', views.CreateAuthorView.as_view()),
     path('authors/<int:id>/edit', views.updateAuthorView.as_view()),
+    path('sign-up/', views.SignUpView.as_view()),
 
 
 ]

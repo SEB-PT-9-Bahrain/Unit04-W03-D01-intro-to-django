@@ -99,3 +99,12 @@ class BookUpdateView(UpdateView):
     template_name='book_form.html'
     success_url = '/books'
     pk_url_kwarg = 'book_id'
+
+
+from django.contrib.auth.forms import UserCreationForm
+
+
+class SignUpView(CreateView):
+    template_name = "registration/signup.html"
+    form_class = UserCreationForm
+    success_url = "/login"  # or your home
