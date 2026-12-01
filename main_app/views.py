@@ -3,6 +3,9 @@ from django.shortcuts import render, redirect
 from .models import Author, Book
 from .forms import AuthorForm, BookForm
 
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
+
 # First parameter of function views is always request
 def homepage(request) -> HttpResponse:
     return render(request,'homepage.html',
@@ -14,7 +17,7 @@ def homepage(request) -> HttpResponse:
 def about(request):
     return render(request,'about-me.html')
 
-
+@login_required
 def all_authors(request): 
     authors = Author.objects.all()
     return render(request,'all_authors.html',{'authors':authors})
@@ -80,7 +83,7 @@ class updateAuthorView(UpdateView):
     pk_url_kwarg = 'id'
 
 
-class CreateBookView(CreateView):
+class CreateBookView(LoginRequiredMixin, CreateView):
     model = Book
     form_class = BookForm
     template_name='book_form.html'
