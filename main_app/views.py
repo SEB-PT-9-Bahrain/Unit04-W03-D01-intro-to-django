@@ -20,13 +20,13 @@ def about(request):
 @login_required
 def all_authors(request): 
     authors = Author.objects.all()
-    return render(request,'all_authors.html',{'authors':authors})
+    return render(request,'authors/all_authors.html',{'authors':authors})
 
 # view function ---> urls ----> template
 
 def author_details(request, id):
     author = Author.objects.get(id=id) # gets the author from db that matches the id
-    return render(request, 'author_details.html',{'author':author})
+    return render(request, 'authors/author_details.html',{'author':author})
 
 # Full CRUD
 
@@ -44,7 +44,7 @@ def create_author(request):
             author = form.save() # save the instance of author in db that is in the form
             return redirect('/authors')
     form = AuthorForm()
-    return render(request, 'author_form.html', {'form':form})
+    return render(request, 'authors/author_form.html', {'form':form})
 
 
 def update_author(request, id):
@@ -56,7 +56,7 @@ def update_author(request, id):
             author = form.save() # save the instance of author in db that is in the form
             return redirect('/authors')
     form = AuthorForm(instance=author)
-    return render(request, 'author_form.html', {'form':form})
+    return render(request, 'authors/author_form.html', {'form':form})
 
 
 def delete_author(request, id):
@@ -71,14 +71,14 @@ from django.views.generic import CreateView, ListView, UpdateView, DeleteView, D
 class CreateAuthorView(CreateView):
     model = Author
     form_class = AuthorForm
-    template_name='author_form.html'
+    template_name='authors/author_form.html'
 
 
 
 class updateAuthorView(UpdateView):
     model = Author
     form_class = AuthorForm
-    template_name = 'author_form.html'
+    template_name = 'authors/author_form.html'
     context_object_name = 'author'
     pk_url_kwarg = 'id'
 
@@ -86,20 +86,20 @@ class updateAuthorView(UpdateView):
 class CreateBookView(LoginRequiredMixin, CreateView):
     model = Book
     form_class = BookForm
-    template_name='book_form.html'
+    template_name='books/book_form.html'
     success_url = '/authors'
 
 
 class BookListView(ListView):
     model = Book
-    template_name = 'book_list.html'
+    template_name = 'books/book_list.html'
     context_object_name = 'books'
 
 
 class BookUpdateView(UpdateView):
     model = Book
     form_class = BookForm
-    template_name='book_form.html'
+    template_name='books/book_form.html'
     success_url = '/books'
     pk_url_kwarg = 'book_id'
 
